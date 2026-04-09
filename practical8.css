@@ -1,0 +1,65 @@
+body {
+    background: radial-gradient(circle, #1a1a2e, #16213e, #0f3460); /* Deep blue gradient */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+}
+
+.title {
+    color: #fff;
+    text-shadow: 0 0 10px #e94560, 0 0 20px #e94560; /* Glowing title */
+    font-size: 3rem;
+    margin-bottom: 40px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 Up, 2 Down */
+    gap: 30px;
+}
+
+.image-box {
+    position: relative;
+    border-radius: 20px;
+    padding: 8px; /* Space for the colorful border */
+    background: #fff;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smooth "Pop" effect */
+    animation: popIn 0.8s ease-out forwards; /* Entrance animation */
+}
+
+/* Individual Neon Colors */
+.c1 { background: linear-gradient(45deg, #ff0055, #ffdd00); }
+.c2 { background: linear-gradient(45deg, #00ffcc, #0077ff); }
+.c3 { background: linear-gradient(45deg, #9d50bb, #6e48aa); }
+.c4 { background: linear-gradient(45deg, #f09819, #edde5d); }
+
+.image-box img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+/* The "Pop Up" and Scale effect on Hover */
+.image-box:hover {
+    transform: scale(1.1) rotate(2deg); /* Enlarges and tilts */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+}
+
+/* Entrance Animation Logic */
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive for Mobile */
+@media (max-width: 700px) {
+    .gallery { grid-template-columns: 1fr; }
+    .image-box img { width: 80vw; height: auto; }
+}
